@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숲길등산지도사 [이론 심화] 최종 보충</title>
+    <style>
+        /* --- 스타일 설정 --- */
+        body { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; line-height: 1.6; padding: 15px; background-color: #f1f8e9; color: #333; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        h1 { text-align: center; color: #2e7d32; margin-bottom: 10px; font-size: 1.7rem; }
+        p.desc { text-align: center; color: #558b2f; font-size: 1rem; margin-bottom: 25px; font-weight: bold; }
+
+        /* 탭 네비게이션 */
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 20px; border-bottom: 3px solid #2e7d32; padding-bottom: 10px; }
+        .nav-tabs button {
+            flex: 1 1 auto; padding: 12px 10px; border: 1px solid #2e7d32; background-color: #fff; 
+            color: #2e7d32; cursor: pointer; font-weight: 700; border-radius: 8px 8px 0 0; 
+            transition: all 0.2s; font-size: 0.95rem;
+        }
+        .nav-tabs button:hover { background-color: #c8e6c9; }
+        .nav-tabs button.active { background-color: #2e7d32; color: white; border-bottom: 3px solid #2e7d32; }
+
+        /* 콘텐츠 영역 */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        /* 문제 카드 */
+        .question-card { 
+            background-color: #fff; border: 1px solid #a5d6a7; border-radius: 8px; 
+            padding: 20px; margin-bottom: 20px; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .q-num { display: inline-block; background: #2e7d32; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.85rem; margin-bottom: 10px; font-weight: bold; }
+        .q-text { font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; color: #1b5e20; word-break: keep-all; }
+
+        /* 보기 스타일 */
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; font-size: 1rem; }
+        .options input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
+
+        /* 입력 필드 */
+        .input-group input {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem;
+        }
+
+        /* 정답 버튼 */
+        .btn-toggle {
+            width: 100%; padding: 12px; background-color: #388e3c; color: white; 
+            border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: bold; margin-top: 10px;
+        }
+        .btn-toggle:hover { background-color: #2e7d32; }
+        
+        .answer-box {
+            margin-top: 15px; padding: 15px; background-color: #e8f5e9; border-left: 5px solid #2e7d32;
+            border-radius: 4px; display: none; color: #1b5e20;
+        }
+        .answer-title { font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 8px; }
+        .rationale { font-size: 0.95rem; color: #33691e; display: block; margin-top: 5px; border-top: 1px dashed #a5d6a7; padding-top: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌳 숲길등산지도사 [이론 심화] 최종 보충</h1>
+    <p class="desc">산림생태학, 임업, 리더십, 산림문화 및 누락된 객관식 완벽 복원</p>
+    
+    <div class="nav-tabs">
+        <button class="active" onclick="openTab(event, 'Ecology')">1. 산림생태학</button>
+        <button onclick="openTab(event, 'Forestry')">2. 나무·숲·임업</button>
+        <button onclick="openTab(event, 'Leadership')">3. 리더십과 인성</button>
+        <button onclick="openTab(event, 'Culture')">4. 산림문화</button>
+        <button onclick="openTab(event, 'Communication')">5. 커뮤니케이션(보충)</button>
+        <button onclick="openTab(event, 'Climbing')">6. 등반/안전(보충)</button>
+    </div>
+
+    <div id="Ecology" class="tab-content active">
+        <div class="question-card" id="eco_1">
+            <span class="q-num">생태-1</span>
+            <p class="q-text">생태계의 순환에 대한 설명 중 나머지 셋과 다른 의미를 갖는 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="eco_1"> ① Food net</label>
+                <label><input type="radio" name="eco_1"> ② Food web</label>
+                <label><input type="radio" name="eco_1"> ③ Food chain</label>
+                <label><input type="radio" name="eco_1"> ④ Food line</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_1')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ Food line</span>
+                <span class="rationale">해설: 먹이사슬(Chain), 먹이그물(Web), 먹이망(Net)은 생태계 용어이나 Line은 아니다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="eco_2">
+            <span class="q-num">생태-2</span>
+            <p class="q-text">대부분의 육상 생태계에서는 녹색식물인 ( )로부터 에너지 흐름이 시작된다.</p>
+            <div class="options">
+                <label><input type="radio" name="eco_2"> ① 공생생물</label>
+                <label><input type="radio" name="eco_2"> ② 기생생물</label>
+                <label><input type="radio" name="eco_2"> ③ 독립생물</label>
+                <label><input type="radio" name="eco_2"> ④ 독립영양생물</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_2')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 독립영양생물</span>
+                <span class="rationale">해설: 스스로 광합성을 하여 에너지를 생산하는 식물을 독립영양생물이라 한다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="eco_3">
+            <span class="q-num">생태-3</span>
+            <p class="q-text">'내성의 범위'에 대한 설명 중 틀린 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="eco_3"> ① 생물체의 생장 및 생리활동은 최소량에 의하여 제한된다.</label>
+                <label><input type="radio" name="eco_3"> ② 생물체의 생장 및 생리활동은 최대량에 의해서도 제한된다.</label>
+                <label><input type="radio" name="eco_3"> ③ 생명체는 내성의 범위 밖에서도 생존이 가능하다.</label>
+                <label><input type="radio" name="eco_3"> ④ 개체군의 생리, 생태적 최대치를 Optimal range(최적치)라고 한다.</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_3')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 생명체는 내성의 범위 밖에서도 생존이 가능하다.</span>
+                <span class="rationale">해설: 생물은 환경 요인의 한계(내성의 범위)를 벗어나면 생존할 수 없다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="eco_4">
+            <span class="q-num">생태-4</span>
+            <p class="q-text">삼림생태계에서 생물군계를 결정짓는 가장 큰 요인은?</p>
+            <div class="options">
+                <label><input type="radio" name="eco_4"> ① 강수량과 위도(온도)</label>
+                <label><input type="radio" name="eco_4"> ② 바람과 강수량</label>
+                <label><input type="radio" name="eco_4"> ③ 온도와 토양</label>
+                <label><input type="radio" name="eco_4"> ④ 위도와 지형</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_4')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ① 강수량과 위도(온도)</span>
+                <span class="rationale">해설: 기온과 강수량이 식생 분포의 결정적 요인이다.</span>
+            </div>
+        </div>
+
+         <div class="question-card" id="eco_5">
+            <span class="q-num">생태-5</span>
+            <p class="q-text">중부지방에서 천이의 종국(극상)에 나타날 우점종으로 맞는 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="eco_5"> ① 상수리나무</label>
+                <label><input type="radio" name="eco_5"> ② 떡갈나무</label>
+                <label><input type="radio" name="eco_5"> ③ 갈참나무</label>
+                <label><input type="radio" name="eco_5"> ④ 신갈나무</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_5')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 신갈나무</span>
+                <span class="rationale">해설: 중부지방 극상림은 주로 신갈나무와 서어나무이다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="eco_6">
+            <span class="q-num">생태-6</span>
+            <p class="q-text">토양의 층위를 지표면으로부터 하부로 갈 때 맞게 표현한 것은? (가:부식층, 나:낙엽층, 다:모암층, 라:용탈층)</p>
+            <div class="options">
+                <label><input type="radio" name="eco_6"> ① (나)-(가)-(다)-(라)</label>
+                <label><input type="radio" name="eco_6"> ② (가)-(나)-(다)-(라)</label>
+                <label><input type="radio" name="eco_6"> ③ (나)-(가)-(라)-(다)</label>
+                <label><input type="radio" name="eco_6"> ④ (다)-(나)-(가)-(라)</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_6')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ (나)-(가)-(라)-(다)</span>
+                <span class="rationale">해설: 낙엽층 -> 부식층 -> 용탈층 -> 모암층 순서이다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="eco_7">
+            <span class="q-num">생태-7</span>
+            <p class="q-text">식생 천이 순서: 나지 → 지의/선태류 → ( ) → 관목림 → 양수림 → 음수림</p>
+            <div class="options">
+                <label><input type="radio" name="eco_7"> ① 교목림</label>
+                <label><input type="radio" name="eco_7"> ② 아교목림</label>
+                <label><input type="radio" name="eco_7"> ③ 잡목림</label>
+                <label><input type="radio" name="eco_7"> ④ 초지(초원)</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_7')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 초지(초원)</span>
+                <span class="rationale">해설: 이끼류 다음에는 풀(초본)이 자라는 초원 단계가 온다.</span>
+            </div>
+        </div>
+        
+         <div class="question-card" id="eco_10">
+            <span class="q-num">생태-8</span>
+            <p class="q-text">한반도의 산림식생은 4개 층위로 구분된다. 상층부터 하층까지 순서는?</p>
+            <div class="options">
+                <label><input type="radio" name="eco_10"> ① 교목층-아교목층-초본층-관목층</label>
+                <label><input type="radio" name="eco_10"> ② 대교목층-소교목층-초본층-관목층</label>
+                <label><input type="radio" name="eco_10"> ③ 교목층-아교목층-관목층-초본층</label>
+                <label><input type="radio" name="eco_10"> ④ 대교목층-소교목층-아교목층-초본층</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('eco_10')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 교목층-아교목층-관목층-초본층</span>
+                <span class="rationale">해설: 위에서부터 교목(큰나무), 아교목(작은나무), 관목(떨기나무), 초본(풀) 순이다.</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="Forestry" class="tab-content">
+        <div class="question-card" id="for_1">
+            <span class="q-num">임업-1</span>
+            <p class="q-text">"산림자원의 조성 및 관리에 관한 법률"에서 말하는 "산림"이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="for_1"> ① 집단적으로 자라고 있던 입목·죽과 그 토지</label>
+                <label><input type="radio" name="for_1"> ② 집단적으로 자라고 있던 입목·죽이 일시적으로 없어지게 된 토지</label>
+                <label><input type="radio" name="for_1"> ③ 사과를 수확하기 위하여 만든 과수원</label>
+                <label><input type="radio" name="for_1"> ④ 산림의 경영 및 관리를 위하여 설치한 도로(임도)</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('for_1')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 사과를 수확하기 위하여 만든 과수원</span>
+                <span class="rationale">해설: 과수원, 차밭 등 농업용 토지는 산림에서 제외된다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="for_2">
+            <span class="q-num">임업-2</span>
+            <p class="q-text">산림의 공익기능에 속하지 않는 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="for_2"> ① 산림생물다양성 보존</label>
+                <label><input type="radio" name="for_2"> ② 토사유출방지</label>
+                <label><input type="radio" name="for_2"> ③ 산림동물보호</label>
+                <label><input type="radio" name="for_2"> ④ 산림 내 개인 주택 건설</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('for_2')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 산림 내 개인 주택 건설</span>
+                <span class="rationale">해설: 주택 건설은 사적 이용이며 공익 기능이 아니다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="for_4">
+            <span class="q-num">임업-3</span>
+            <p class="q-text">우리나라(2010년 기준)보다 산림율이 낮은 국가는?</p>
+            <div class="options">
+                <label><input type="radio" name="for_4"> ① 스웨덴</label>
+                <label><input type="radio" name="for_4"> ② 핀란드</label>
+                <label><input type="radio" name="for_4"> ③ 독일</label>
+                <label><input type="radio" name="for_4"> ④ 일본</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('for_4')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 독일</span>
+                <span class="rationale">해설: 독일의 산림율은 약 32%로 우리나라(약 63%)보다 낮다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="for_6">
+            <span class="q-num">임업-4</span>
+            <p class="q-text">산림계획과 목표의 짝이 맞지 않는 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="for_6"> ① 제1차 계획 - 국토의 녹화</label>
+                <label><input type="radio" name="for_6"> ② 제2차 계획 - 황폐된 산림의 복구</label>
+                <label><input type="radio" name="for_6"> ③ 제3차 계획 - 산림소득원 개발과 공익기능 증진</label>
+                <label><input type="radio" name="for_6"> ④ 제4차 계획 - 지속가능한 산림경영 기반구축</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('for_6')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ② 제2차 계획 - 황폐된 산림의 복구</span>
+                <span class="rationale">해설: 제2차 계획은 산지 자원화(경제림 조성)가 목표였다. 황폐 복구는 1차 계획이다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="for_7">
+            <span class="q-num">임업-5</span>
+            <p class="q-text">종자의 건조 방법이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="for_7"> ① 동결 건조</label>
+                <label><input type="radio" name="for_7"> ② 햇빛 건조</label>
+                <label><input type="radio" name="for_7"> ③ 응달 건조</label>
+                <label><input type="radio" name="for_7"> ④ 인공 건조</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('for_7')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ① 동결 건조</span>
+                <span class="rationale">해설: 임업 종자는 주로 양건, 음건, 인공건조법을 사용한다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="for_8">
+            <span class="q-num">임업-6</span>
+            <p class="q-text">종자의 품질 검사 항목이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="for_8"> ① 순량율</label>
+                <label><input type="radio" name="for_8"> ② 발아율</label>
+                <label><input type="radio" name="for_8"> ③ 종자의 무게(실중)</label>
+                <label><input type="radio" name="for_8"> ④ 종자의 크기</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('for_8')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 종자의 크기</span>
+                <span class="rationale">해설: 품질 검사 항목에는 순량율, 발아율, 실중, 용적중, 수분 함량 등이 포함된다.</span>
+            </div>
+        </div>
+        
+         <div class="question-card" id="for_9">
+            <span class="q-num">임업-7</span>
+            <p class="q-text">옮겨심기 쉬운 수종은?</p>
+            <div class="options">
+                <label><input type="radio" name="for_9"> ① 은행나무</label>
+                <label><input type="radio" name="for_9"> ② 소나무</label>
+                <label><input type="radio" name="for_9"> ③ 동백나무</label>
+                <label><input type="radio" name="for_9"> ④ 분비나무</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('for_9')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ① 은행나무</span>
+                <span class="rationale">해설: 은행나무는 활착률이 좋아 이식이 쉬운 편이다. 침엽수는 이식이 어렵다.</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="Leadership" class="tab-content">
+        <div class="question-card" id="ldr_1">
+            <span class="q-num">리더십-1</span>
+            <p class="q-text">인성교육 필요성의 측면이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="ldr_1"> ① 경제적 측면</label>
+                <label><input type="radio" name="ldr_1"> ② 개인적 측면</label>
+                <label><input type="radio" name="ldr_1"> ③ 국가 사회적 측면</label>
+                <label><input type="radio" name="ldr_1"> ④ 시대적 측면</label>
+                <label><input type="radio" name="ldr_1"> ⑤ 전지구적 측면</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('ldr_1')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ① 경제적 측면</span>
+                <span class="rationale">해설: 인성교육은 경제적 이익 창출이 주 목적이 아니다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="ldr_2">
+            <span class="q-num">리더십-2</span>
+            <p class="q-text">인성(character)의 사전적 의미로 알맞은 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="ldr_2"> ① 사람의 생각</label>
+                <label><input type="radio" name="ldr_2"> ② 사람의 인성</label>
+                <label><input type="radio" name="ldr_2"> ③ 사람의 성격</label>
+                <label><input type="radio" name="ldr_2"> ④ 사람의 성품</label>
+                <label><input type="radio" name="ldr_2"> ⑤ 사람의 인격</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('ldr_2')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 사람의 성품</span>
+                <span class="rationale">해설: 인성은 개인의 사고와 태도, 행동 특성인 '성품'을 의미한다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="ldr_3">
+            <span class="q-num">리더십-3</span>
+            <p class="q-text">숲길등산지도사의 리더십 특성이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="ldr_3"> ① 지적능력</label>
+                <label><input type="radio" name="ldr_3"> ② 감성능력</label>
+                <label><input type="radio" name="ldr_3"> ③ 사회적 지위</label>
+                <label><input type="radio" name="ldr_3"> ④ 소통능력</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('ldr_3')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 사회적 지위</span>
+                <span class="rationale">해설: 리더십은 능력과 자질에서 나오며 사회적 지위와는 무관하다.</span>
+            </div>
+        </div>
+        
+        <div class="question-card" id="ldr_4">
+            <span class="q-num">리더십-4</span>
+            <p class="q-text">숲길등산지도사에게 요구되는 리더십 유형이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="ldr_4"> ① 특성적 리더십</label>
+                <label><input type="radio" name="ldr_4"> ② 상황적 리더십</label>
+                <label><input type="radio" name="ldr_4"> ③ 변혁적 리더십</label>
+                <label><input type="radio" name="ldr_4"> ④ 지속적 리더십</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('ldr_4')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 지속적 리더십</span>
+                <span class="rationale">해설: 지속적 리더십이라는 용어는 일반적인 리더십 이론 분류에 해당하지 않는다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="ldr_5">
+            <span class="q-num">리더십-5</span>
+            <p class="q-text">인성교육 활동의 특징이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="ldr_5"> ① 포괄성</label>
+                <label><input type="radio" name="ldr_5"> ② 종합성</label>
+                <label><input type="radio" name="ldr_5"> ③ 소멸성</label>
+                <label><input type="radio" name="ldr_5"> ④ 미래지향성</label>
+                <label><input type="radio" name="ldr_5"> ⑤ 동시성</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('ldr_5')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 소멸성</span>
+                <span class="rationale">해설: 인성교육은 지속적인 영향을 미치므로 소멸성이 특징이 아니다.</span>
+            </div>
+        </div>
+        
+        <div class="question-card" id="ldr_6">
+            <span class="q-num">리더십-6</span>
+            <p class="q-text">숲 교육 인성교육 원리: 숲 교육 프로그램 전체의 ( ) 전반에 걸쳐 인성교육 덕목을 다룬다.</p>
+            <div class="options">
+                <label><input type="radio" name="ldr_6"> ① 교육활동</label>
+                <label><input type="radio" name="ldr_6"> ② 내면의 감정</label>
+                <label><input type="radio" name="ldr_6"> ③ 파트너십</label>
+                <label><input type="radio" name="ldr_6"> ④ 산림교육</label>
+                <label><input type="radio" name="ldr_6"> ⑤ 인성교육</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('ldr_6')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ① 교육활동</span>
+                <span class="rationale">해설: 모든 교육활동 과정에 인성 요소를 녹여내야 한다.</span>
+            </div>
+        </div>
+
+         <div class="question-card" id="ldr_7">
+            <span class="q-num">리더십-7</span>
+            <p class="q-text">숲 교육에서의 인성교육 전략으로 잘못된 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="ldr_7"> ① 교수자가 기대하는 인성 덕목을 목표에 명확히 제시한다.</label>
+                <label><input type="radio" name="ldr_7"> ② 다양한 활동에 통합적으로 실천되도록 한다.</label>
+                <label><input type="radio" name="ldr_7"> ③ 가치 덕목을 인식하고 체험중심으로 실천한다.</label>
+                <label><input type="radio" name="ldr_7"> ④ 인성교육 내용의 구성은 참가자의 성품을 중심으로 배열한다.</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('ldr_7')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ ... 참가자의 성품을 중심으로 배열한다.</span>
+                <span class="rationale">해설: 내용은 참가자의 성품이 아닌, 교육 목표인 덕목과 역량을 중심으로 구성해야 한다.</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="Culture" class="tab-content">
+        <div class="question-card" id="cul_1">
+            <span class="q-num">문화-1</span>
+            <p class="q-text">인간의 직계 조상이 지구상에 출현한 지질시대는?</p>
+            <div class="options">
+                <label><input type="radio" name="cul_1"> ① 선캄브리아대</label>
+                <label><input type="radio" name="cul_1"> ② 고생대</label>
+                <label><input type="radio" name="cul_1"> ③ 중생대</label>
+                <label><input type="radio" name="cul_1"> ④ 신생대</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('cul_1')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 신생대</span>
+                <span class="rationale">해설: 인류는 신생대 제4기에 출현하였다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="cul_2">
+            <span class="q-num">문화-2</span>
+            <p class="q-text">화석연료의 재료가 된 생물체가 번성한 시기는?</p>
+            <div class="options">
+                <label><input type="radio" name="cul_2"> ① 데본기</label>
+                <label><input type="radio" name="cul_2"> ② 실루리안기</label>
+                <label><input type="radio" name="cul_2"> ③ 트리아식기</label>
+                <label><input type="radio" name="cul_2"> ④ 카보니페로우스기(석탄기)</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('cul_2')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 카보니페로우스기(석탄기)</span>
+                <span class="rationale">해설: 고생대 석탄기에 거대한 양치식물 숲이 매몰되어 석탄이 되었다.</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="cul_3">
+            <span class="q-num">문화-3</span>
+            <p class="q-text">굿카인드(Gutkind)의 분류 중 자연을 대상자원인 "It"으로 취급한 시기는?</p>
+            <div class="options">
+                <label><input type="radio" name="cul_3"> ① 1기</label>
+                <label><input type="radio" name="cul_3"> ② 2기</label>
+                <label><input type="radio" name="cul_3"> ③ 3기</label>
+                <label><input type="radio" name="cul_3"> ④ 4기</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('cul_3')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 3기</span>
+                <span class="rationale">해설: 산업화 시대에 인간은 자연을 정복하고 이용할 대상으로 보았다 (I-It).</span>
+            </div>
+        </div>
+
+         <div class="question-card" id="cul_5">
+            <span class="q-num">문화-4</span>
+            <p class="q-text">애플턴의 '전망-피난처 이론'에 유사한 우리의 전통 사상은?</p>
+            <div class="options">
+                <label><input type="radio" name="cul_5"> ① 배산임수</label>
+                <label><input type="radio" name="cul_5"> ② 십승지지</label>
+                <label><input type="radio" name="cul_5"> ③ 장풍득수</label>
+                <label><input type="radio" name="cul_5"> ④ 수구막이</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('cul_5')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ① 배산임수</span>
+                <span class="rationale">해설: 뒤는 산(피난처), 앞은 트인 물(전망)을 두는 원리가 유사하다.</span>
+            </div>
+        </div>
+
+         <div class="question-card" id="cul_6">
+            <span class="q-num">문화-5</span>
+            <p class="q-text">우리나라에서 인격을 부여 받은 나무가 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="cul_6"> ① 정2품송</label>
+                <label><input type="radio" name="cul_6"> ② 석송령</label>
+                <label><input type="radio" name="cul_6"> ③ 황목근</label>
+                <label><input type="radio" name="cul_6"> ④ 월정사 전나무</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('cul_6')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ④ 월정사 전나무</span>
+                <span class="rationale">해설: 나머지는 벼슬을 받거나 토지를 소유하는 등 의인화된 기록이 있다.</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="Communication" class="tab-content">
+         <div class="question-card" id="com_1">
+            <span class="q-num">커뮤-1</span>
+            <p class="q-text">해설가가 방문객에 대해 고려해야 할 기본적인 사항이 아닌 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="com_1"> ① 방문객은 누구인가?</label>
+                <label><input type="radio" name="com_1"> ② 해설가는 왜 방문하는가?</label>
+                <label><input type="radio" name="com_1"> ③ 방문객은 무엇을 기대하는가?</label>
+                <label><input type="radio" name="com_1"> ④ 어떤 혜택을 받을 수 있는가?</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('com_1')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ② 해설가는 왜 해설대상지를 방문하는가?</span>
+                <span class="rationale">해설: 방문객 중심의 고려가 필요하다.</span>
+            </div>
+        </div>
+        <div class="question-card" id="com_2">
+            <span class="q-num">커뮤-2</span>
+            <p class="q-text">피아제 이론에서 '감각운동기'와 잘못 연결된 나이는?</p>
+            <div class="options">
+                <label><input type="radio" name="com_2"> ① 출생 ~ 2세</label>
+                <label><input type="radio" name="com_2"> ② 2 ~ 4세 (오답)</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('com_2')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ② 2~4세</span>
+                <span class="rationale">해설: 감각운동기는 출생 후 약 2세까지이다. 2~4세는 전조작기 초기이다.</span>
+            </div>
+        </div>
+         <div class="question-card" id="com_3">
+            <span class="q-num">커뮤-3</span>
+            <p class="q-text">해설 프로그램 기획 학습 원리로 옳은 것은?</p>
+            <div class="options">
+                <label><input type="radio" name="com_3"> ① 해설가의 말만 듣는 게 효과적이다.</label>
+                <label><input type="radio" name="com_3"> ② 오감을 적절히 사용하면 효과가 높다.</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('com_3')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ② 오감을 적절히 사용하면 효과가 높다.</span>
+                <span class="rationale">해설: 직접 보고, 듣고, 만지는 오감 체험이 기억에 오래 남는다.</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="Climbing" class="tab-content">
+        <div class="question-card" id="climb_1">
+            <span class="q-num">등반-1</span>
+            <p class="q-text">자연암벽 등반 기술 중 손으로 당기고 발로 밀어 짝힘을 이용하는 기술은?</p>
+            <div class="options">
+                <label><input type="radio" name="climb_1"> ① 스테밍</label>
+                <label><input type="radio" name="climb_1"> ② 레이백(Layback)</label>
+                <label><input type="radio" name="climb_1"> ③ 맨틀링</label>
+                <label><input type="radio" name="climb_1"> ④ 재밍</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('climb_1')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ② 레이백(Layback)</span>
+                <span class="rationale">해설: 크랙 등에서 당기는 힘과 미는 힘의 균형을 이용하는 기술이다.</span>
+            </div>
+        </div>
+        <div class="question-card" id="climb_2">
+            <span class="q-num">등반-2</span>
+            <p class="q-text">암벽등반 방식 중 연습 후 추락 없이 오르는 방식은?</p>
+            <div class="options">
+                <label><input type="radio" name="climb_2"> ① 온사이트</label>
+                <label><input type="radio" name="climb_2"> ② 플래싱</label>
+                <label><input type="radio" name="climb_2"> ③ 마스터(Redpoint)</label>
+                <label><input type="radio" name="climb_2"> ④ 톱로핑</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('climb_2')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ③ 마스터(Redpoint)</span>
+                <span class="rationale">해설: 연습을 통해 동작을 익힌 후, 선등으로 추락 없이 완등하는 것이다.</span>
+            </div>
+        </div>
+         <div class="question-card" id="climb_3">
+            <span class="q-num">등반-3</span>
+            <p class="q-text">손으로 밀어서 큰 힘이 생기는 홀드는?</p>
+            <div class="options">
+                <label><input type="radio" name="climb_3"> ① 클링 홀드</label>
+                <label><input type="radio" name="climb_3"> ② 푸시 홀드</label>
+                <label><input type="radio" name="climb_3"> ③ 포켓 홀드</label>
+                <label><input type="radio" name="climb_3"> ④ 언더 홀드</label>
+            </div>
+            <button class="btn-toggle" onclick="toggle('climb_3')">정답 확인</button>
+            <div class="answer-box">
+                <span class="answer-title">정답: ② 푸시 홀드</span>
+                <span class="rationale">해설: 아래나 옆으로 밀어서 지지력을 얻는 홀드이다.</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openTab(evt, categoryId) {
+        const tabcontent = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        const tablinks = document.getElementsByClassName("nav-tabs")[0].getElementsByTagName("button");
+        for (let i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        
+        const selectedTab = document.getElementById(categoryId);
+        selectedTab.style.display = "block";
+        setTimeout(() => selectedTab.classList.add("active"), 10); 
+
+        evt.currentTarget.className += " active";
+        window.scrollTo(0, 0);
+    }
+
+    function toggle(id) {
+        const box = document.querySelector(`#${id} .answer-box`);
+        // getComputedStyle로 안전하게 토글
+        const currentDisplay = window.getComputedStyle(box).display;
+        
+        if (currentDisplay === 'none') {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('Ecology').style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
